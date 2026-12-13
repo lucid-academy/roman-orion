@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mgławica Oriona oczami Teleskopu Romana – Lucid Academy</title>
+  <meta name="description" content="Interaktywny pokaz jednego z pierwszych obrazów Kosmicznego Teleskopu Nancy Grace Roman: Mgławica Oriona w ponad 3 miliardach pikseli. Spacer po zdjęciu, skala od Układu Słonecznego do granicy Wszechświata, filtry i kolory.">
+  <meta name="theme-color" content="#0C0720">
+  <link rel="icon" href="img/ikona.png">
+  <link rel="stylesheet" href="css/fonty.css">
+  <link rel="stylesheet" href="css/styl.css">
+</head>
+<body>
+  <div id="osd" aria-label="Obraz Mgławicy Oriona z Teleskopu Romana. Przeciągnij, aby przesunąć, przewiń lub rozsuń palce, aby przybliżyć."></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="kanaly" color-interpolation-filters="sRGB"><feColorMatrix id="kanaly-m" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+    <filter id="f-szary-r" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="f-szary-g" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="f-szary-b" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+    <filter id="f-kolor-r" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="f-kolor-g" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="f-kolor-b" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+  </svg>
+  <canvas id="scena" aria-hidden="true"></canvas>
+  <div id="widmo" class="teleskopy widmo-scena" hidden><div id="wd-kadr" class="tk-kadr"></div><p id="wd-podpis" class="tk-podpis"></p></div>
+  <div id="teleskopy" class="teleskopy" hidden>
+    <div id="tk-kadr" class="tk-kadr">
+      <video id="tk-w1" class="tk-wideo" muted playsinline loop preload="auto" aria-hidden="true"></video>
+      <video id="tk-w2" class="tk-wideo" muted playsinline loop preload="auto" aria-hidden="true"></video>
+      <canvas id="tk-plotno" class="tk-plotno" aria-label="Teleskop Romana do obracania i schemat położeń teleskopów"></canvas>
+      <div id="tk-3d" class="tk-3d" hidden></div>
+      <div id="tk-liczby" class="tk-liczby" hidden></div>
+      <div id="tk-czas" class="tk-czas" hidden></div>
+      <p id="tk-wskazowka" class="tk-wskazowka" hidden>⟷ Przeciągnij, aby obrócić</p>
+      <p id="tk-podpis" class="tk-podpis"></p>
+      <p id="tk-zdanie" class="tk-zdanie" aria-live="polite"></p>
+    </div>
+  </div>
+  <svg id="warstwa" aria-hidden="true"></svg>
+  <div id="etykiety" aria-hidden="true"></div>
+  <canvas id="uklad" aria-hidden="true"></canvas>
+  <div id="napis" aria-hidden="true"></div>
+  <div id="licznik-ly" class="licznik-ly" aria-hidden="true"><b id="ll-wartosc"></b><span>szerokość widoku</span></div>
+  <nav id="cykl-pasek" class="cykl-pasek" aria-label="Skala makro" hidden></nav>
+
+  <header class="gora">
+    <div class="marka">
+      <a class="marka-logo" href="https://lucidacademy.pl" target="_blank" rel="noopener" title="Lucid Academy – strona fundacji (otwiera się w nowej karcie)"><img src="img/logo-la.webp" alt="Lucid Academy" width="120" height="39"></a>
+      <button type="button" id="b-od-poczatku" class="ikona od-poczatku" title="Zacznij pokaz od początku – od ekranu startowego i wstępu">↺ <span>Od początku</span></button>
+    </div>
+    <nav class="zakladki" id="zakladki" aria-label="Części pokazu"></nav>
+    <div class="przyciski">
+      <button type="button" id="b-dzwiek" class="ikona" aria-pressed="true" title="Dźwięk tła (M)">♪ <span>Dźwięk</span></button>
+      <button type="button" id="b-udostepnij" class="ikona" title="Link i kod QR do tego widoku (Q)">⤴ <span>Udostępnij</span></button>
+      <button type="button" id="b-info" class="ikona" title="O stronie i źródłach">ⓘ <span>O stronie</span></button>
+      <button type="button" id="b-ekran" class="ikona" title="Pełny ekran (F)">⛶ <span>Pełny ekran</span></button>
+    </div>
+  </header>
+
+  <aside id="panel" class="panel" aria-live="polite">
+    <button type="button" id="b-zwin" class="zwin" title="Ukryj lub pokaż tekst (T)" aria-expanded="true"><span class="zwin-ikona">›</span></button>
+    <div class="panel-tresc" id="panel-tresc"></div>
+  </aside>
+
+  <footer class="dol">
+    <div class="nawigacja">
+      <button type="button" id="b-wstecz" class="nav" title="Poprzedni krok (←, PageUp)" aria-label="Poprzedni krok">‹</button>
+      <div class="licznik"><span id="nr">1 / 1</span><span class="kropka">·</span><span id="zegar">--:--</span></div>
+      <button type="button" id="b-dalej" class="nav" title="Następny krok (→, spacja, PageDown)" aria-label="Następny krok">›</button>
+      <button type="button" id="b-auto" class="auto" aria-pressed="false" title="Pokaz automatyczny: kolejne kroki zmieniają się same, w tempie czytania. Kliknij ponownie, aby zatrzymać."><span class="auto-pasek" aria-hidden="true"></span><span class="auto-ikona" aria-hidden="true"></span>Auto</button>
+    </div>
+    <div class="podzialka" id="podzialka" aria-hidden="true"><div class="podzialka-pasek" id="podzialka-pasek"></div><span id="podzialka-tekst"></span></div>
+  </footer>
+
+  <div id="ladowanie" class="ladowanie"><div class="ladowanie-krazek"></div><p>Wczytywanie obrazu…</p></div>
+  <div id="zaslona" class="zaslona" hidden></div>
+
+  <div id="wstep" class="wstep" hidden>
+    <div id="wstep-zaslona" class="wstep-zaslona"></div>
+    <div class="wstep-pas wstep-pas-gora"></div>
+    <div class="wstep-pas wstep-pas-dol"></div>
+    <div class="wstep-brama">
+      <a class="wstep-logo" href="https://lucidacademy.pl" target="_blank" rel="noopener" title="Lucid Academy (otwiera się w nowej karcie)"><img src="img/logo-la.webp" alt="Lucid Academy" width="160" height="52"></a>
+      <p class="wstep-nad">Lucid Academy przedstawia</p>
+      <h1 class="wstep-tytul">Orion Nebula</h1>
+      <p class="wstep-pod">Mgławica, którą widać z Polski gołym okiem, na zdjęciu nowego teleskopu NASA</p>
+      <button type="button" id="wstep-start" class="wstep-start">▶ Rozpocznij</button>
+      <p class="wstep-uwaga">z dźwiękiem · ok. 1,5 minuty<span class="tylko-klawiatura"> · Esc pomija wstęp</span></p>
+    </div>
+    <p id="wstep-tekst" class="wstep-tekst" aria-live="polite"></p>
+    <button type="button" id="wstep-pomin" class="wstep-pomin">Pomiń wstęp ›</button>
+  </div>
+
+  <dialog id="d-udostepnij" class="okno">
+    <form method="dialog"><button class="zamknij" aria-label="Zamknij">×</button></form>
+    <h2>Udostępnij ten widok</h2>
+    <p class="maly">Kod QR jest klikalny – otwiera ten sam adres co telefon po zeskanowaniu. Strona działa bez logowania.</p>
+    <div class="qr-rzad">
+      <a id="qr-link" class="qr" href="#" target="_blank" rel="noopener"></a>
+      <div class="qr-opis">
+        <label for="link-pole" class="maly">Link</label>
+        <input id="link-pole" type="text" readonly>
+        <button type="button" id="b-kopiuj" class="przycisk">Kopiuj link</button>
+        <p id="kopiuj-info" class="maly" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="d-info" class="okno okno-szerokie">
+    <form method="dialog"><button class="zamknij" aria-label="Zamknij">×</button></form>
+    <section class="o-nas" aria-label="Lucid Academy">
+      <a class="o-nas-logo" href="https://lucidacademy.pl" target="_blank" rel="noopener" title="Strona Lucid Academy (otwiera się w nowej karcie)"><img src="img/logo-la.webp" alt="Lucid Academy" width="160" height="52"></a>
+      <p class="o-nas-lead">Lucid Academy to fundacja, która uczy korzystania ze sztucznej inteligencji w szkole, w pracy i na co dzień.</p>
+      <p>Przygotowujemy i prowadzimy szkolenia oraz warsztaty dla nauczycieli, uczniów, seniorów i instytucji kultury. Pokazujemy, jak z pomocą AI przygotować materiały na lekcję, opracować dane albo zbudować prostą aplikację. Uczymy też krytycznego podejścia: kiedy AI się myli i jak to sprawdzać. W zespole są edukatorzy oraz osoby z przygotowaniem z psychologii i kognitywistyki.</p>
+      <p>Ta strona jest jednym z naszych przykładów. Pokazuje, co można przygotować z nowych materiałów naukowych w ciągu kilku dni, zanim trafią do podręczników.</p>
+      <p><a class="o-nas-link" href="https://lucidacademy.pl" target="_blank" rel="noopener">lucidacademy.pl →</a></p>
+    </section>
+    <h2>O stronie</h2>
+    <p>Pokaz przygotowany przez Lucid Academy w kilka dni po publikacji pierwszych obrazów Teleskopu Romana (NASA, 7 grudnia 2026 r.). To przykład, jak z nowych materiałów naukowych szybko zrobić wizualizację pod własną lekcję. Strona nie jest stroną NASA. Drugi pokaz z tego samego szablonu: <a href="https://lucid-academy.github.io/roman-karina/" target="_blank" rel="noopener">Mgławica Carina oczami Teleskopu Romana</a>.</p>
+    <h3>Obrazy</h3>
+    <ul class="zrodla">
+      <li><b>Roman (2026), Mgławica Oriona:</b> NASA, STScI, Caltech/IPAC; obróbka: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard).</li>
+      <li><b>Kształt jednego ujęcia kamery (18 detektorów):</b> wycieczka NASA/STScI po zdjęciu Mgławicy Carina „Expanding Our View of Star-forming Regions”, przeniesiony w tej samej skali.</li>
+      <li><b>Mapa całego nieba (Gaia EDR3, 2020):</b> ESA/Gaia/DPAC; podziękowania: A. Moitinho. <b>Mapa Drogi Mlecznej (2025):</b> ESA/Gaia/DPAC, Stefan Payne-Wardenaar. Obie na licencji <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-SA 3.0 IGO</a>. Zmiany: obrazy zmniejszone, znaczniki i podpisy po polsku nałożone na stronie. Zmienione wersje udostępniamy na tej samej licencji.</li>
+      <li><b>Zdjęcia Romana w skali (2026): środek Drogi Mlecznej, Wielki Obłok Magellana, Fornax A i NGC 1317, Abell 3128:</b> NASA, STScI, Caltech/IPAC. Zmniejszone i przycięte do kółek.</li>
+      <li><b>Andromeda (mozaika PHAT+PHAST, 2025):</b> NASA, ESA, Benjamin F. Williams, Zhuo Chen (University of Washington), L. Clifton Johnson (Northwestern); obróbka: Joseph DePasquale (STScI). <b>Pierwsze głębokie pole Webba (2022):</b> NASA, ESA, CSA, STScI.</li>
+      <li><b>Mapa przeglądu DESI (2026):</b> DESI Collaboration/NOIRLab, C. Lamman (noirlab2610c), licencja <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Zmiany: usunięte powiększenie środka, które zasłaniało prawą część wycinka. Skala na stronie przybliżona.</li>
+      <li><b>Mapa promieniowania tła (Planck Legacy, 2018):</b> ESA/Planck Collaboration, standardowa licencja ESA (użycie edukacyjne i informacyjne).</li>
+    </ul>
+    <h3>Źródła faktów</h3>
+    <ul class="zrodla">
+      <li>Opis zdjęcia: NASA, „NASA's Roman Image of Orion Nebula Showcases Widespread Star Birth” (7.12.2026) – m.in. HOPS 99, galaktyki tła, okoliczności obserwacji.</li>
+      <li>Odległość: K. Menten i in. 2007; K. Sandstrom i in. 2007; M. Kounkel i in. 2017 (przegląd GOBELINS, VLBA).</li>
+      <li>Dysk 114-426: J. Bally i in. 2015 (ALMA); M. McCaughrean, R. O'Dell 1996. Wybuch w OMC-1: L. Zapata i in. 2009; J. Bally i in. 2017 (ALMA).</li>
+      <li>M43: S. Simón-Díaz i in. 2011. Iota Orionis i gwiazdy uciekinierki: R. Hoogerwerf i in. 2001; A. Gualandris i in. 2004. NGC 1980: J. Alves, H. Bouy 2012.</li>
+      <li>Protogwiazdy: przegląd HOPS (E. Furlan i in. 2016); VANDAM (J. Tobin i in. 2019). Historia: N.-C. Fabri de Peiresc (1610), H. Draper (1880).</li>
+    </ul>
+    <h3>Co jest wyliczeniem lub przybliżeniem</h3>
+    <ul class="zrodla">
+      <li>Rozmiary w latach świetlnych przyjmują odległość ok. 1300 lat świetlnych (pomiary paralaksy VLBA). NASA podaje 1500 – to starsza wartość.</li>
+      <li>Punkty spaceru ustawiliśmy według katalogowych współrzędnych obiektów, przeliczonych na piksele ze współrzędnych nieba zapisanych w pliku NASA (metadane AVM).</li>
+      <li>Tarcze Księżyca, Układ Słoneczny w pikselu, ramki pól widzenia i kształt jednego ujęcia to schematy w skali. Położenie ujęcia w kroku „18 detektorów” jest przykładowe.</li>
+      <li>Dźwięk tła jest generowany w przeglądarce na żywo. To nie są nagrania z kosmosu.</li>
+      <li>Przełącznik kanałów w części „Filtry i kolory” rozdziela gotowy kolorowy obraz na trzy kanały. NASA nie opublikowała osobnych zdjęć z poszczególnych filtrów.</li>
+      <li>Mapa Drogi Mlecznej to rysunek artysty oparty na danych Gai, a nie zdjęcie. Mgławice nanieśliśmy na nią sami, z ich kierunku na niebie i odległości.</li>
+      <li>Zaciemnienie na mapie nieba to niebo poniżej –38° deklinacji, którego nie widać ze środka Polski. Z południa kraju widać kilka stopni więcej, z północy – kilka mniej.</li>
+      <li>Daty na osi czasu są przybliżone. Licznik w czasie odjazdu podaje szerokość widoku.</li>
+    </ul>
+    <h3>Technika</h3>
+    <p class="maly">Przybliżanie: OpenSeadragon (licencja BSD). Kody QR: qrcode-generator (licencja MIT). Fonty: Bricolage Grotesque, Archivo, JetBrains Mono (SIL Open Font License). Strona działa także otwarta z pliku, bez internetu.</p>
+    <h3>Sterowanie</h3>
+    <p class="maly">→, spacja, PageDown – dalej · ←, PageUp – wstecz · Home / End – początek / koniec · T – ukryj tekst · B – wygaszenie ekranu · F – pełny ekran · M – dźwięk · Q – udostępnij</p>
+    <p class="maly">© 2026 <a href="https://lucidacademy.pl" target="_blank" rel="noopener">Lucid Academy · lucidacademy.pl</a></p>
+  </dialog>
+
+  <script src="lib/openseadragon.min.js"></script>
+  <script src="lib/qrcode.js"></script>
+  <script src="dane/geometria.js"></script>
+  <script src="dane/tresc.js"></script>
+  <script src="js/teleskopy.js"></script>
+  <script src="js/widmo.js"></script>
+  <script src="js/ambient.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

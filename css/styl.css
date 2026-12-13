@@ -646,3 +646,23 @@ body.scena-pelna #osd { visibility: hidden; }
 .wd-waski .wd-werdykt { font-size: .74rem; min-height: 2.2em; }
 .wd-waski .wd-rachunek { font-size: .76rem; }
 .wd-waski .wd-suwak-oko span { display: none; }
+
+/* ---------- Lot nad mgławicą (js/lot.js) ---------- */
+.lot { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.lot[hidden] { display: none; }
+#lot-plotno { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lot-przyciski { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 4.6rem); transform: translateX(-50%); display: flex; gap: .5rem; pointer-events: auto; }
+.lot-przyciski button { font: 600 .82rem/1 "JetBrains Mono", ui-monospace, monospace; color: #F4F0FF; background: rgba(8,5,24,.8); border: 1px solid rgba(61,227,240,.45); border-radius: 999px; padding: .6rem .95rem; cursor: pointer; min-width: 2.6rem; touch-action: manipulation; }
+.lot-przyciski button:hover, .lot-przyciski button:focus-visible, .lot-przyciski button[aria-pressed="true"] { background: rgba(61,227,240,.2); border-color: #3DE3F0; outline: none; }
+.lot-joy { position: absolute; left: 1.1rem; bottom: calc(env(safe-area-inset-bottom) + 1.3rem); width: 7.6rem; height: 7.6rem; border-radius: 50%; border: 1.5px solid rgba(61,227,240,.55); background: rgba(8,5,24,.5); pointer-events: auto; touch-action: none; display: none; }
+.lot-joy span { position: absolute; left: 50%; top: 50%; width: 2.9rem; height: 2.9rem; margin: -1.45rem 0 0 -1.45rem; border-radius: 50%; background: rgba(61,227,240,.3); border: 1.5px solid #3DE3F0; }
+@media (pointer: coarse), (max-width: 700px) {
+  .lot-joy { display: block; }
+  .lot-przyciski { left: auto; right: .8rem; transform: none; bottom: calc(env(safe-area-inset-bottom) + 1.3rem); flex-wrap: wrap; justify-content: flex-end; max-width: 12.5rem; }
+}
+body.lot-aktywny .gora, body.lot-aktywny .dol, body.lot-aktywny .panel, body.lot-aktywny #b-zwin, body.lot-aktywny .podzialka, body.lot-aktywny #napis, body.lot-aktywny .licznik-ly { visibility: hidden; }
+.lot-start button[data-lot="start"] { background: rgba(61,227,240,.16); border-color: #3DE3F0; }
+.przejdz a.link-zewn { display: inline-flex; gap: .35rem; align-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: .55rem .95rem; font: 600 .78rem/1.2 var(--mono); letter-spacing: .04em; text-decoration: none; }
+.przejdz a.link-zewn:hover { background: rgba(124, 58, 237, .45); border-color: var(--violet); }
+.przejdz a.link-zewn .str { color: var(--cyan); }
+.znacznik.przygaszony { opacity: .12; pointer-events: none; transition: opacity .6s; }

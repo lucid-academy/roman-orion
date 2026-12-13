@@ -165,13 +165,13 @@
   function nakladki(kr) {
     svg.innerHTML = ""; etk.innerHTML = ""; ksztalty = [];
     // znaczniki punktów spaceru
-    if (kr.modul === "spacer" || kr.modul === "start") {
+    if (kr.modul === "spacer" || kr.modul === "start" || kr.lot) {
       KROKI.forEach((p, i) => {
         if (p.modul !== "spacer" || i === cur) return;
         const b = document.createElement("button");
         b.type = "button"; b.className = "znacznik" + (i === cur ? " aktywny" : ""); b.textContent = p.nr;
         b.title = p.tytul; b.setAttribute("aria-label", `Punkt ${p.nr}: ${p.tytul}`);
-        b.addEventListener("click", (e) => { e.stopPropagation(); zatrzymajAuto(); idz(i); });
+        b.addEventListener("click", (e) => { e.stopPropagation(); zatrzymajAuto(); if (kr.lot && window.LOT) window.LOT.leciDo(p.nr); else idz(i); });
         etk.appendChild(b); ksztalty.push({ el: b, typ: "html", p: p.punkt, dx: 0, dy: 0 });
       });
     }
@@ -474,6 +474,7 @@
     if (k.lead) h += `<p class="lead">${esc(k.lead)}</p>`;
     if (k.liczba) h += `<div class="liczba"><b>${esc(k.liczba[0])}</b><span>${esc(k.liczba[1])}</span></div>`;
     if (k.os) h += `<ol class="os">${k.os.map(([kiedy, co]) => `<li><b>${esc(kiedy)}</b><span>${esc(co)}</span></li>`).join("")}</ol>`;
+    if (k.lot) h += `<div class="przejdz lot-start"><button type="button" data-lot="start">▶ Start lotu</button><button type="button" data-lot="autopilot">Autopilot przez 10 punktów <span class="str">→</span></button></div>`;
     if (k.kroki) h += `<ol class="kroki-lista">${k.kroki.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>`;
     if (k.widmo) h += widmo(k.widmo);
     if (k.kanaly) h += przelacznikKanalow(k);
@@ -589,6 +590,7 @@
     const poprzedni = KROKI[cur]; cur = i;
     const k = KROKI[i];
     ruchUzytkownika = false;
+    if (window.LOT) { if (k.lot) window.LOT.wejdz(k); else window.LOT.wyjdz(); }
     if (k.modul === "skala" && window.TELESKOPY && window.TELESKOPY.wczytajMapy) window.TELESKOPY.wczytajMapy();
     const kinowy = !!k.kino && !opcje.natychmiast && !malyRuch;
     document.body.classList.toggle("kino", kinowy);
@@ -615,6 +617,7 @@
       lec(widokKroku(k), k.czas, opcje.natychmiast, { ruch: k.ruch, opoznienie: k.opoznienie, poKoncu: kinowy ? () => koniecKina(i) : null });
     }
     ustawUklad(k);
+    if (k.lot && auto && window.LOT) setTimeout(() => { if (KROKI[cur] === k && auto) window.LOT.start(true); }, 3500);   // pokaz automatyczny: autopilot
     if (!opcje.bezAdresu) history.replaceState(null, "", "#k=" + k.id);
     dzwiek(true);
     if (kinowy) dzwiekNatezenie(1, ((k.czas || 30000) + (k.opoznienie || 0)) / 1000 * 0.8);
@@ -643,14 +646,16 @@
     if (!auto) return;
     clearTimeout(auto);
     const k = KROKI[cur];
-    const czas = ms || (k.kino ? (k.czas || 0) + (k.opoznienie || 0) + 12000 : czasCzytania(k) + Math.min(ostatniLot * 0.6, 7000) + (k.widok === "wideo" ? 4000 : 0));
+    const czas = ms || (k.czasAuto ? k.czasAuto : k.kino ? (k.czas || 0) + (k.opoznienie || 0) + 12000 : czasCzytania(k) + Math.min(ostatniLot * 0.6, 7000) + (k.widok === "wideo" ? 4000 : 0));
     pasekAuto(czas);
     auto = setTimeout(() => { if (cur >= KROKI.length - 1) zatrzymajAuto(); else dalej(); }, czas);
   }
   function przelaczAuto() {
     if (auto) { zatrzymajAuto(); return; }
     $("#b-auto").setAttribute("aria-pressed", "true");
-    auto = -1; planujAuto(2500);           // pierwszy krok po chwili, żeby było widać, że pokaz ruszył
+    auto = -1;
+    if (KROKI[cur].lot && window.LOT) { window.LOT.start(true); planujAuto(); return; }   // w części „Lot” Auto włącza autopilota
+    planujAuto(2500);           // pierwszy krok po chwili, żeby było widać, że pokaz ruszył
   }
 
   /* ---------- filmowy wstęp: 1610 → 1880 → Roman 2026, od Trapezu do całego obrazu ---------- */
@@ -834,6 +839,7 @@
     const otwarte = document.querySelector("dialog[open]");
     if (otwarte) return;                                   // Escape zamyka okno sam
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (window.LOT && window.LOT.klawisz(e, true)) return;     // kokpit: strzałki sterują statkiem
     const zaslona = $("#zaslona");
     const map = {
       ArrowRight: dalej, PageDown: dalej, " ": dalej, Enter: dalej, ArrowDown: dalej,
@@ -853,6 +859,7 @@
     if (fn === przelaczDzwiek && swiezo && dzwiekWlaczony) return;   // pierwsze M tylko włącza dźwięk
     fn();
   }, true);
+  window.addEventListener("keyup", (e) => { if (window.LOT) window.LOT.klawisz(e, false); }, true);
   window.addEventListener("pointerdown", odblokuj, { once: false, passive: true });
   $("#b-dalej").addEventListener("click", () => { zatrzymajAuto(); dalej(); });
   $("#b-wstecz").addEventListener("click", () => { zatrzymajAuto(); wstecz(); });
@@ -888,6 +895,8 @@
       ustawKanaly(); odswiezPrzelacznik(); zatrzymajAuto(); return;
     }
     if (e.target.closest("[data-szary]")) { kan.szary = !kan.szary; ustawKanaly(); odswiezPrzelacznik(); zatrzymajAuto(); return; }
+    const lb = e.target.closest("[data-lot]");
+    if (lb && window.LOT) { zatrzymajAuto(); window.LOT.start(lb.dataset.lot === "autopilot"); return; }
     const p = e.target.closest("[data-idz]");
     if (p) { zatrzymajAuto(); const i = krokPoId(p.dataset.idz); if (i >= 0) idz(i); }
   });
@@ -922,6 +931,13 @@
       warstwy[nazwa] = it;
     }
     gotowe = true;
+    if (window.LOT) window.LOT.init({
+      viewer, ustaw, lec, FW, FH, G, LY_PER_PX, dzwiekNatezenie,
+      punkty: () => KROKI.filter((s) => s.modul === "spacer").map((s) => ({ nr: s.nr, tytul: s.tytul, podtytul: s.podtytul, x: s.punkt[0], y: s.punkt[1], w: s.view.w })),
+      przerwijAuto: () => zatrzymajAuto(),
+      zmiana: (aktywny) => { if (aktywny) { ruchUzytkownika = true; przerwijLot(); przerwijKino(); } },
+      poKoncuTrasy: () => { if (auto) setTimeout(() => { if (window.LOT) window.LOT.stop(true); planujAuto(3000); }, 4000); }
+    });
     zakladki();
     document.body.classList.add("panel-otwarty");
     czytajAdres(true);

@@ -72,6 +72,18 @@
     <div class="podzialka" id="podzialka" aria-hidden="true"><div class="podzialka-pasek" id="podzialka-pasek"></div><span id="podzialka-tekst"></span></div>
   </footer>
 
+  <div id="lot" class="lot" hidden>
+    <canvas id="lot-plotno" aria-hidden="true"></canvas>
+    <div class="lot-przyciski" role="group" aria-label="Sterowanie lotem">
+      <button type="button" id="lot-pilot" aria-pressed="false" title="Autopilot przez punkty spaceru (P)">✈ Autopilot</button>
+      <button type="button" id="lot-dalej" title="Dalej – szerszy widok (−)" aria-label="Dalej">−</button>
+      <button type="button" id="lot-blizej" title="Bliżej – węższy widok (+)" aria-label="Bliżej">+</button>
+      <button type="button" id="lot-stop" title="Zatrzymaj statek (spacja)">■ Stop</button>
+      <button type="button" id="lot-wyjdz" title="Wyjście z kokpitu (Esc)">✕ Wyjdź</button>
+    </div>
+    <div id="lot-joy" class="lot-joy" aria-hidden="true"><span></span></div>
+  </div>
+
   <div id="ladowanie" class="ladowanie"><div class="ladowanie-krazek"></div><p>Wczytywanie obrazu…</p></div>
   <div id="zaslona" class="zaslona" hidden></div>
 
@@ -140,6 +152,7 @@
       <li>Rozmiary w latach świetlnych przyjmują odległość ok. 1300 lat świetlnych (pomiary paralaksy VLBA). NASA podaje 1500 – to starsza wartość.</li>
       <li>Punkty spaceru ustawiliśmy według katalogowych współrzędnych obiektów, przeliczonych na piksele ze współrzędnych nieba zapisanych w pliku NASA (metadane AVM).</li>
       <li>Tarcze Księżyca, Układ Słoneczny w pikselu, ramki pól widzenia i kształt jednego ujęcia to schematy w skali. Położenie ujęcia w kroku „18 detektorów” jest przykładowe.</li>
+      <li>„Lot nad mgławicą” to płaski lot nad zdjęciem, a nie trójwymiarowy model mgławicy. Odległości i czasy na wskaźnikach są liczone ze skali zdjęcia (piksel ≈ 44 j.a.). Prędkości większe od prędkości światła oznaczają przyspieszony czas – żaden statek tak nie poleci.</li>
       <li>Dźwięk tła jest generowany w przeglądarce na żywo. To nie są nagrania z kosmosu.</li>
       <li>Przełącznik kanałów w części „Filtry i kolory” rozdziela gotowy kolorowy obraz na trzy kanały. NASA nie opublikowała osobnych zdjęć z poszczególnych filtrów.</li>
       <li>Mapa Drogi Mlecznej to rysunek artysty oparty na danych Gai, a nie zdjęcie. Mgławice nanieśliśmy na nią sami, z ich kierunku na niebie i odległości.</li>
@@ -150,6 +163,7 @@
     <p class="maly">Przybliżanie: OpenSeadragon (licencja BSD). Kody QR: qrcode-generator (licencja MIT). Fonty: Bricolage Grotesque, Archivo, JetBrains Mono (SIL Open Font License). Strona działa także otwarta z pliku, bez internetu.</p>
     <h3>Sterowanie</h3>
     <p class="maly">→, spacja, PageDown – dalej · ←, PageUp – wstecz · Home / End – początek / koniec · T – ukryj tekst · B – wygaszenie ekranu · F – pełny ekran · M – dźwięk · Q – udostępnij</p>
+    <p class="maly">W kokpicie („Lot nad mgławicą”): ↑ ↓ gaz · ← → skręt · + − bliżej / dalej · spacja stop · P autopilot · Esc wyjście · PageUp / PageDown – wyjście i zmiana kroku.</p>
     <p class="maly">© 2026 <a href="https://lucidacademy.pl" target="_blank" rel="noopener">Lucid Academy · lucidacademy.pl</a></p>
   </dialog>
 
@@ -160,6 +174,7 @@
   <script src="js/teleskopy.js"></script>
   <script src="js/widmo.js"></script>
   <script src="js/ambient.js"></script>
+  <script src="js/lot.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

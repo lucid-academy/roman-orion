@@ -18,6 +18,7 @@ window.TRESC = {
   moduly: [
     { id: "start", nazwa: "Start", krotka: "Start" },
     { id: "spacer", nazwa: "Spacer po zdjęciu", krotka: "Spacer" },
+    { id: "lot", nazwa: "Lot nad mgławicą", krotka: "Lot" },
     { id: "skala", nazwa: "Skala", krotka: "Skala" },
     { id: "kolory", nazwa: "Filtry i kolory", krotka: "Kolory" },
     { id: "widmo", nazwa: "Światło i widmo", krotka: "Widmo" },
@@ -230,6 +231,27 @@ window.TRESC = {
       },
       dociekliwi: "Pomiary wykonano siecią radioteleskopów VLBA (przegląd GOBELINS, 2017): gromada Mgławicy Oriona – 388 ± 5 parseków, południowa część obłoku L1641 – 428 ± 10 parseków. Parsek to ok. 3,26 roku świetlnego. Litera L w nazwie pochodzi od katalogu ciemnych mgławic Beverly Lynds z 1962 r.",
       view: { x: 6000, y: 52000, w: 6000 }
+    },
+
+    /* ---------- LOT NAD MGŁAWICĄ (js/lot.js) ---------- */
+    {
+      id: "lot", modul: "lot", lot: true,
+      tytul: "Lot nad mgławicą",
+      hak: "Wsiądź do statku i przeleć nad zdjęciem Romana. Liczby na wskaźnikach są prawdziwe: tak daleko i tak szybko leciałbyś naprawdę.",
+      liczba: ["ok. 31,6 mln ×", "szybciej niż światło leci statek, który pokonuje rok świetlny w sekundę"],
+      sekcje: [
+        { p: "Sterowanie", t: "Strzałka w górę dodaje gazu, w dół hamuje, w bok skręca. Klawisze + i − przybliżają i oddalają widok, spacja zatrzymuje statek, P włącza autopilota, Esc kończy lot. Na telefonie: joystick i przyciski na ekranie." },
+        { p: "Wskaźniki", t: "Prędkość w latach świetlnych na sekundę i ile to razy szybciej niż światło. Przebyta droga i czas, jaki zajęłaby ona sondzie Voyager 1. Najbliższy punkt spaceru ze strzałką – kliknij jego numer na obrazie, a autopilot cię tam zabierze." },
+        { p: "Uczciwie", t: "To lot nad zdjęciem, a nie w trójwymiarowej mgławicy. Zdjęcie jest płaskie i nie mówi, jak daleko od nas leży każdy obłok, więc przesuwamy się po płaszczyźnie nieba w odległości mgławicy. Żaden statek nie może lecieć szybciej niż światło – tu przyspieszamy czas." }
+      ],
+      pytanie: {
+        p: "Statek pokonuje 1 rok świetlny w sekundę. Ile razy szybciej niż światło leci?",
+        odp: ["ok. 1000 razy", "ok. 30 milionów razy", "ok. 30 miliardów razy"], ok: 1,
+        wyj: "Ok. 31,6 mln razy. Światło potrzebuje na rok świetlny całego roku, a rok ma ok. 31,6 mln sekund."
+      },
+      dociekliwi: "Prędkość liczymy z tego, jak szybko przesuwa się obraz: piksel to 0,11 sekundy kątowej, czyli w odległości 1300 lat świetlnych ok. 44 j.a. Voyager 1 leci ok. 17 km/s, czyli ok. 3,6 j.a. na rok – na jeden rok świetlny potrzebowałby ok. 17 600 lat. Obraz obraca się przy skręcie, bo kierunek lotu jest zawsze u góry ekranu. Mapka w rogu pokazuje, gdzie jesteś na całym zdjęciu.",
+      czasAuto: 240000,
+      view: { x: 29120, y: 27800, w: 16000 }
     },
 
     /* ---------- SKALA ---------- */
@@ -632,7 +654,7 @@ window.TRESC = {
       hak: "Ta strona powstała z szablonu pokazu o Mgławicy Carina w jedną noc.",
       liczba: ["1 noc", "od pobrania zdjęcia do gotowej strony"],
       sekcje: [
-        { p: "Co zrobił człowiek", t: "Decyzja o drugim pokazie i jego częściach (spacer, skala z odjazdem aż do granicy Wszechświata, kolory), pobranie plików NASA i ocena gotowej wersji." },
+        { p: "Co zrobił człowiek", t: "Decyzja o drugim pokazie i jego częściach (spacer, lot nad mgławicą, skala z odjazdem aż do granicy Wszechświata, kolory), pobranie plików NASA i ocena gotowej wersji." },
         { p: "Co zrobiła AI", t: "Pocięcie obrazu na kafelki, wybór punktów spaceru z opisu NASA i prac naukowych, teksty, sprawdzanie faktów w źródłach, przeróbka kodu i testy na różnych ekranach." },
         { p: "Szablon", t: "Pierwszy pokaz, o Mgławicy Carina, powstawał 3 dni. Drugi z tego samego szablonu idzie dużo szybciej, bo zmienia się głównie treść, a nie kod." }
       ],
@@ -676,6 +698,7 @@ window.TRESC = {
       sekcje: [
         { p: "Samodzielnie", t: "Stronę można przejść samodzielnie na komputerze lub telefonie. Przycisk „Udostępnij” daje link i kod QR do dowolnego widoku." },
         { p: "Drugi pokaz", t: "Mgławica Carina oczami Teleskopu Romana – ten sam szablon, inne zdjęcie, a do tego porównanie z Hubble'em i Webbem, modele 3D teleskopów i animowane życie gwiazd." },
+        { p: "Lot", t: "W części „Lot nad mgławicą” można samodzielnie przelecieć nad całym zdjęciem albo włączyć autopilota, który odwiedzi wszystkie punkty spaceru." },
         { p: "Źródła", t: "Obraz Mgławicy Oriona: NASA, STScI, Caltech/IPAC. Pełne podpisy wszystkich obrazów są w „O stronie”." }
       ],
       linki: [["https://lucid-academy.github.io/roman-karina/", "Pokaz o Mgławicy Carina"]],

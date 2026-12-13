@@ -374,7 +374,7 @@ window.TRESC = {
       sekcje: [
         { p: "Gdzie jest mgławica", t: "Ok. 19° poniżej pasa Drogi Mlecznej, w gwiazdozbiorze Oriona. Pulsujące kółko pokazuje miejsce zdjęcia Romana – całe zdjęcie to na tej mapie maleńki prostokąt." },
         { p: "Siedem pierwszych zdjęć", t: "Małe kółka pokazują miejsca wszystkich siedmiu zdjęć, które NASA opublikowała 7 grudnia 2026 r. Z Polski dobrze widać tylko Mgławicę Oriona. Środek Drogi Mlecznej wschodzi latem bardzo nisko, a pozostałe cele leżą na niebie południowym." },
-        { p: "Z Polski ją zobaczysz", t: "Zaciemniona część nieba nigdy nie wschodzi nad Polską – jest w niej m.in. Mgławica Carina. Orion leży poza nią, więc zimą widać go z całego kraju." },
+        { p: "Z Polski ją zobaczysz", t: "Orion leży blisko równika niebieskiego, więc zimą widać go z całej Polski. Mgławica Carina jest daleko na południowym niebie i nad Polską nigdy nie wschodzi." },
         { p: "Dlaczego owal?", t: "Mapa świata pokazuje całą kulę ziemską, a ta mapa – całą sferę nieba wokół nas. Dlatego ma kształt owalu." }
       ],
       pytanie: {
@@ -382,7 +382,7 @@ window.TRESC = {
         odp: ["Bo Galaktyka jest płaska jak dysk, a my jesteśmy w jej środku", "Bo gwiazdy przypadkiem ułożyły się w linię", "Bo to smuga chmur w atmosferze"], ok: 0,
         wyj: "Patrzymy na płaski dysk od środka. W kierunku dysku widać mnóstwo gwiazd, które zlewają się w jasny pas."
       },
-      uwaga: "Mapa: ESA/Gaia/DPAC (Gaia EDR3), podziękowania: A. Moitinho, licencja CC BY-SA 3.0 IGO. Zaciemnienie: niebo poniżej –38° deklinacji, którego nie widać z 52° szerokości północnej (środek Polski). Kółka: współrzędne obiektów z pierwszych zdjęć Romana.",
+      uwaga: "Mapa: ESA/Gaia/DPAC (Gaia EDR3), podziękowania: A. Moitinho, licencja CC BY-SA 3.0 IGO. Kółka: współrzędne obiektów z pierwszych zdjęć Romana.",
       view: { x: 27660, y: 28922, w: 55320, h: 57844 }
     },
     {

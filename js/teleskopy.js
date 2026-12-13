@@ -423,24 +423,17 @@
       ctx.beginPath(); r.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.stroke();
       ctx.globalAlpha = 1;
     }
-    // na końcu: niebo niewidoczne z Polski, podpisy, znacznik
+    // na końcu: podpisy i znacznik
     const aEt = gladko(0.82, 1, e);
     if (aEt > 0) {
       ctx.globalAlpha = aEt;
-      ctx.beginPath();
-      for (let ra = 0; ra <= 360; ra += 2) { const p = naE(uv(galaktyczne(ra, -38))); if (ra === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); }
-      ctx.closePath();
-      ctx.fillStyle = "rgba(2,1,8,.5)"; ctx.fill();
-      ctx.setLineDash([6 * dpr, 6 * dpr]); ctx.strokeStyle = "rgba(244,240,255,.6)"; ctx.lineWidth = 1.4 * dpr; ctx.stroke(); ctx.setLineDash([]);
-      const cien = naE(uv(waski ? [338, -62] : [345, -62]));
-      napis("tej części nieba", cien[0], cien[1], { kolor: "#C9A6FF", pod: "nigdy nie widać z Polski" });
       const punkt = (p) => { ctx.fillStyle = "rgba(244,240,255,.9)"; ctx.beginPath(); ctx.arc(p[0], p[1], 2.5 * dpr, 0, TAU); ctx.fill(); };
       const sr = naE(uv([0, 0])); punkt(sr);
       napis(waski ? "środek Galaktyki" : "środek Drogi Mlecznej", sr[0], sr[1] + 16 * dpr);
       const lmc = naE(uv([280.47, -32.89])), smc = naE(uv([302.8, -44.3])); punkt(lmc); punkt(smc);
       napis("Obłoki Magellana", smc[0] - 12 * dpr, smc[1] - (waski ? 0 : 6) * dpr, waski ? { align: "right" } : { align: "right", pod: "sąsiednie galaktyki" });
       const dr = naE(uv(OBJ.drugi.lb));
-      napis(OBJ.drugi.nazwa, dr[0], dr[1] - 18 * dpr, { pod: waski ? null : "nie widać jej z Polski", nad: true, tlo: true });
+      napis(OBJ.drugi.nazwa, dr[0], dr[1] - 18 * dpr, { nad: true, tlo: true });
       // pozostałe pierwsze zdjęcia Romana
       const cel = (n) => naE(uv(CELE_ROMANA[n]));
       Object.keys(CELE_ROMANA).forEach((n) => { const q = cel(n); pierscien(q[0], q[1], aEt); });
